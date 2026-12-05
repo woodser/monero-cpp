@@ -660,8 +660,8 @@ namespace monero {
           bool merged = false;
           merger->m_tx = self;
           for (const std::shared_ptr<monero_output>& mergee : m_outputs) {
-            if ((merger->m_key_image != nullptr && mergee->m_key_image->m_hex == merger->m_key_image->m_hex) ||
-                (merger->m_stealth_public_key != boost::none && *mergee->m_stealth_public_key == *merger->m_stealth_public_key)) {
+            if ((merger->m_key_image != nullptr && mergee->m_key_image != nullptr && mergee->m_key_image->m_hex == merger->m_key_image->m_hex) ||
+                (merger->m_stealth_public_key != boost::none && mergee->m_stealth_public_key != boost::none && *mergee->m_stealth_public_key == *merger->m_stealth_public_key)) {
               mergee->merge(mergee, merger);
               merged = true;
               break;
