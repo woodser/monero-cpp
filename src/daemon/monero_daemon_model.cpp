@@ -639,7 +639,7 @@ namespace monero {
         bool merged = false;
         merger->m_tx = self;
         for (const std::shared_ptr<monero_output>& mergee : m_inputs) {
-          if (mergee->m_key_image->m_hex == merger->m_key_image->m_hex) {
+          if (mergee->m_key_image != nullptr && merger->m_key_image != nullptr && mergee->m_key_image->m_hex == merger->m_key_image->m_hex) {
             mergee->merge(mergee, merger);
             merged = true;
             break;
