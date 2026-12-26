@@ -181,7 +181,7 @@ For example, [monero-java](https://github.com/woodser/monero-java) compiles this
 
      ```
      # curl-winssl keeps cmake working without the openssl 4 dlls that openssl 3 replaces below; confirm if asked to remove curl and libssh2
-     pacman -S mingw-w64-x86_64-toolchain mingw-w64-x86_64-cmake mingw-w64-x86_64-curl-winssl mingw-w64-x86_64-protobuf mingw-w64-x86_64-expat mingw-w64-x86_64-icu mingw-w64-x86_64-ntldd git make gettext base-devel wget
+     pacman -S mingw-w64-x86_64-toolchain mingw-w64-x86_64-cmake mingw-w64-x86_64-curl-winssl mingw-w64-x86_64-expat mingw-w64-x86_64-icu mingw-w64-x86_64-ntldd git make gettext base-devel wget
      # mingw64 moved to openssl 4, which monero does not compile against, and removed unbound; install the archived openssl 3 builds
      wget https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-openssl-3.6.5-1-any.pkg.tar.zst https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-unbound-1.26.2-1-any.pkg.tar.zst
      echo "389d1af21e99223d9e2cd32d4c073131b276da85be7636bd8d23571f6938864f  mingw-w64-x86_64-openssl-3.6.5-1-any.pkg.tar.zst" | sha256sum -c
@@ -197,9 +197,15 @@ For example, [monero-java](https://github.com/woodser/monero-java) compiles this
      echo "cc6774083f8f94d460267ac64165306a6989ea1d35d823c3dbf0c372b2b436ca  mingw-w64-x86_64-zeromq-4.3.5-5-any.pkg.tar.zst" | sha256sum -c &&
      echo "e8d8bc169fa122eccfc3e4252615937a62fa0bd6ca21ed4912bac48d6ed2f870  mingw-w64-x86_64-libsodium-1.0.22-3-any.pkg.tar.zst" | sha256sum -c &&
      pacman -U mingw-w64-x86_64-zeromq-4.3.5-5-any.pkg.tar.zst mingw-w64-x86_64-libsodium-1.0.22-3-any.pkg.tar.zst
-     wget https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-boost-1.87.0-3-any.pkg.tar.zst
-     echo "241919a5885a9270d0e0937e71cf5e146c2a8cabecc2714f09248350181cb1b6  mingw-w64-x86_64-boost-1.87.0-3-any.pkg.tar.zst" | sha256sum -c
-     pacman -U mingw-w64-x86_64-boost-1.87.0-3-any.pkg.tar.zst
+     wget https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-protobuf-36.2-2-any.pkg.tar.zst https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-abseil-cpp-20260817.0-1-any.pkg.tar.zst &&
+     echo "38d0354a0f1eb3904799ef6b5287330eeda39c96eb1249076edfb733dca92f93  mingw-w64-x86_64-protobuf-36.2-2-any.pkg.tar.zst" | sha256sum -c &&
+     echo "2fb525de7a87f25b4b5cfd2d0c8f2a40c24f7bebfc18aca4dd693e92e624c481  mingw-w64-x86_64-abseil-cpp-20260817.0-1-any.pkg.tar.zst" | sha256sum -c &&
+     pacman -U mingw-w64-x86_64-protobuf-36.2-2-any.pkg.tar.zst mingw-w64-x86_64-abseil-cpp-20260817.0-1-any.pkg.tar.zst
+     # boost 1.93 raises the serialization archive version, which builds with an older boost cannot read
+     wget https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-boost-1.92.0-5-any.pkg.tar.zst https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-boost-libs-1.92.0-5-any.pkg.tar.zst &&
+     echo "700743b1c34c287686616e4c571f615d527f21273d6fe8533346ba9578c5c093  mingw-w64-x86_64-boost-1.92.0-5-any.pkg.tar.zst" | sha256sum -c &&
+     echo "99e713e7c0f9e1f8316e154cc64ad7f722ffa2cfdb503f9168c9480acc30ab0c  mingw-w64-x86_64-boost-libs-1.92.0-5-any.pkg.tar.zst" | sha256sum -c &&
+     pacman -U mingw-w64-x86_64-boost-1.92.0-5-any.pkg.tar.zst mingw-w64-x86_64-boost-libs-1.92.0-5-any.pkg.tar.zst
      ```
 
      For 32-bit:
