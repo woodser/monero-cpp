@@ -185,6 +185,14 @@ void monero_utils::configure_logging(const std::string& path, bool console) {
   mlog_configure(path, console);
 }
 
+std::string monero_utils::mask_uri_password(const std::string& uri) {
+  size_t at = uri.rfind('@'); // end of the credentials, if any
+  size_t colon = uri.find(':');
+  if (colon != std::string::npos && uri.compare(colon, 3, "://") == 0) colon = uri.find(':', colon + 3); // skip the scheme
+  if (at == std::string::npos || colon == std::string::npos || colon + 1 >= at) return uri; // no password
+  return uri.substr(0, colon + 1) + "***" + uri.substr(at);
+}
+
 // --------------------------- VALIDATION UTILS -------------------------------
 
 monero_integrated_address monero_utils::get_integrated_address(monero_network_type network_type, const std::string& standard_address, const std::string& payment_id) {

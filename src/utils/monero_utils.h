@@ -77,6 +77,7 @@ namespace monero_utils
   void set_log_level(int level);
   void set_log_categories(const std::string& categories);
   void configure_logging(const std::string& path, bool console);
+  std::string mask_uri_password(const std::string& uri);
   monero_integrated_address get_integrated_address(monero_network_type network_type, const std::string& standard_address, const std::string& payment_id);
   std::string get_payment_uri(const monero_tx_config& config, monero_network_type network_type);
   std::shared_ptr<monero_tx_config> parse_payment_uri(const std::string& uri, monero_network_type network_type);
