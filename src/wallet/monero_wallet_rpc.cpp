@@ -521,7 +521,7 @@ namespace monero {
   }
 
   void monero_wallet_rpc::set_daemon_connection(const std::string& uri, const std::string& username, const std::string& password, const std::string& proxy_uri, const boost::optional<bool>& is_trusted) {
-    MTRACE("monero_wallet_rpc::set_daemon_connection(" << uri << ", " << username << ", " << "***" << ", " << proxy_uri << ")");
+    MTRACE("monero_wallet_rpc::set_daemon_connection(" << uri << ", " << username << ", " << "***" << ", " << monero_utils::mask_uri_password(proxy_uri) << ")");
 
     if (uri.empty()) {
       set_daemon_connection(std::shared_ptr<monero_rpc_connection>());

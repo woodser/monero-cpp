@@ -1222,7 +1222,7 @@ namespace monero {
   }
 
   void monero_wallet_full::set_daemon_connection(const std::string& uri, const std::string& username, const std::string& password, const std::string& proxy_uri, const boost::optional<bool>& is_trusted, bool ssl_verify) {
-    MTRACE("set_daemon_connection(" << uri << ", " << username << ", " << "***" << ", " << proxy_uri << ")");
+    MTRACE("set_daemon_connection(" << uri << ", " << username << ", " << "***" << ", " << monero_utils::mask_uri_password(proxy_uri) << ")");
     assert_not_closed();
 
     // validate before wallet2 changes its daemon and proxy
